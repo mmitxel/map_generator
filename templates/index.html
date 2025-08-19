@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Map Generator by mmichel</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <script>
+        // Make Mountains and Forests limit to 5 together, each point is about 20% coverage in one or the other 
+        function updateLimits() {
+            const mountainsSlider = document.getElementById('mountains');
+            const forestsSlider = document.getElementById('forests');
+            const mountainsLabel = document.getElementById('mountains_label');
+            const forestsLabel = document.getElementById('forests_label');
+            const maxTotal = 5;
+
+            mountainsSlider.addEventListener('input', () => {
+                const mountainsValue = parseInt(mountainsSlider.value) || 0;
+                const forestsValue = maxTotal - mountainsValue;
+                forestsSlider.value = Math.min(forestsSlider.value, forestsValue);
+                mountainsLabel.innerText = getLabel(mountainsValue);
+                forestsLabel.innerText = getLabel(parseInt(forestsSlider.value) || 0);
+            });
+
+            forestsSlider.addEventListener('input', () => {
+                const forestsValue = parseInt(forestsSlider.value) || 0;
+                const mountainsValue = maxTotal - forestsValue;
+                mountainsSlider.value = Math.min(mountainsSlider.value, mountainsValue);
+                forestsLabel.innerText = getLabel(forestsValue);
+                mountainsLabel.innerText = getLabel(parseInt(mountainsSlider.value) || 0);
+            });
+
+            // Change the label depending on the amount
+            function getLabel(value) {
+                switch (value) {
+                    case 0: 
+                        return "Sparse";
+                    case 1: 
+                        return "Few";
+                    case 2: 
+                        return "Some";
+                    case 3: 
+                        return "Many";
+                    case 4: 
+                        return "Lots";
+                    case 5: 
+                        return "Abundant";
+                    default: 
+                        return "";
+                }
+            }
+
+            // Initialize labels on page load so the user gets the same ones they input before instead of defaults
+            mountainsLabel.innerText = getLabel(parseInt(mountainsSlider.value) || 0);
+            forestsLabel.innerText = getLabel(parseInt(forestsSlider.value) || 0);
+        }
+
+        function selectOption(type, value) {
+            document.getElementById(type).value = value;
+            const buttons = document.querySelectorAll(`.${type}-button`);
+            buttons.forEach(button => button.classList.remove('selected'));
+            document.getElementById(`${type}_${value}`).classList.add('selected');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLimits();
+            // Selected options, with defaults just in case
+            selectOption('biome', '{{ biome or "grass" }}');
+            selectOption('landmass', '{{ landmass or "inland" }}');
+        });
+    </script>
+</head>
+<body>
+    <h2 class="title">Map Generator<br>by mmichel</h2>
+    <div class="form-container">
+        <form action="{{ url_for('generate') }}" method="post">
+            <input type="hidden" name="biome" id="biome">
+            <input type="hidden" name="landmass" id="landmass">
+
+            <!-- Options for the map, grouped by type-->
+            <div class="form-group">
+                <label>Biome:</label>
+                <div class="button-group biome-group">
+                    <button type="button" class="biome-button" id="biome_grass" onclick="selectOption('biome', 'grass')">Grass</button>
+                    <button type="button" class="biome-button" id="biome_snow" onclick="selectOption('biome', 'snow')">Snow</button>
+                    <button type="button" class="biome-button" id="biome_desert" onclick="selectOption('biome', 'desert')">Desert</button>
+                    <button type="button" class="biome-button" id="biome_swamp" onclick="selectOption('biome', 'swamp')">Swamp</button>
+                    <button type="button" class="biome-button" id="biome_ashlands" onclick="selectOption('biome', 'ashlands')">Ashlands</button>
+                    <button type="button" class="biome-button" id="biome_blight" onclick="selectOption('biome', 'blight')">Blight</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Landmass Type:</label>
+                <div class="button-group landmass-group">
+                    <button type="button" class="landmass-button" id="landmass_inland" onclick="selectOption('landmass', 'inland')">Inland</button>
+                    <button type="button" class="landmass-button" id="landmass_coast" onclick="selectOption('landmass', 'coast')">Coast</button>
+                    <button type="button" class="landmass-button" id="landmass_peninsula" onclick="selectOption('landmass', 'peninsula')">Peninsula</button>
+                    <button type="button" class="landmass-button" id="landmass_island" onclick="selectOption('landmass', 'island')">Island</button>
+                    <button type="button" class="landmass-button" id="landmass_archipelago" onclick="selectOption('landmass', 'archipelago')">Archipelago</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Mountains: <span id="mountains_label">Sparse</span></label>
+                <input type="range" name="mountains" id="mountains" min="0" max="5" value="{{ mountains or 0 }}" step="1">
+                <label>Forests: <span id="forests_label">Sparse</span></label>
+                <input type="range" name="forests" id="forests" min="0" max="5" value="{{ forests or 0 }}" step="1">
+            </div>
+
+            <div class="form-group submit-container">
+                <input type="submit" value="Generate Map" class="submit-button">
+            </div>
+        </form>
+    </div>
+
+    <!-- Display map if one has been generated, otherwise it would show the previously saved one-->
+    {% if map_image_path %}
+    <img src="{{ url_for('static', filename=map_image_path.split('static/')[1]) }}" alt="Generated Map" style="width: 100%; height: auto;">
+    {% endif %}
+</body>
+</html>
+
+

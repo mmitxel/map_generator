@@ -1,0 +1,120 @@
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f4f4f4;
+    position: relative;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+                  url("/static/images/backgrounds/background_snow.png");
+    font-weight: bold;
+}
+
+.title {
+    font-size: 18px;
+    position: fixed;  
+    bottom: 10px;  
+    left: 20px;    
+    color: #122913;
+    line-height: 1.2;
+    z-index: 1000;  
+}
+
+.form-container {
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    margin-bottom: 10px;
+}
+
+.biome-group,
+.landmass-group {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: calc(100% - 20px);
+}
+
+.biome-button,
+.landmass-button {
+    flex: 0 1 calc(50% - 20px); 
+}
+
+button {
+    padding: 5px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #469649;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button.selected {
+    background-color: #327235;
+}
+
+button:hover {
+    background-color: #339438;
+}
+
+input[type="range"] {
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+label {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #333;
+}
+
+label span {
+    margin-left: 5px;
+    color: #4caf50;
+}
+
+.submit-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.submit-button {
+    padding: 20px 40px; 
+    border-radius: 5px;
+    background-color: #469649;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #339438;
+}
